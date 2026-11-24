@@ -1,14 +1,39 @@
-# 🖥️ web3270 — Browser-Based 3270 Terminal Emulator
+# web3270 — Browser-Based 3270 Terminal Emulator
 
-> **A modern, full-featured TN3270 terminal emulator that runs entirely in your browser. Single binary, zero dependencies.**
+> **A modern, full-featured TN3270 terminal emulator with a browser-based interface. Distributed as a single executable with no external software dependencies, Java applets, or browser plugins.**
 
 ---
 
-## 📦 Installation
+## Two Modes of Operation
+
+| | web3270 | appweb3270 |
+|---|---|---|
+| Deployment | Centralized server | Standalone application |
+| Platforms | Linux, macOS, Windows | Linux, macOS |
+| Browser launch | Manual | Automatic |
+| Separate server | Required | Not required |
+| Host selection | Configurable or locked | User-selectable |
+| Typical use | Enterprise, shared access | Personal workstation |
+
+### web3270 — Server Mode
+
+Run web3270 on a server and make the emulator available to users through their web browsers. Users do not need to download or install local software. A single server supports multiple concurrent users, each with an independent mainframe session.
+
+This mode is suitable for enterprise deployments, public mainframe systems, educational environments, shared terminals, and kiosks.
+
+### appweb3270 — Standalone Application Mode
+
+appweb3270 is a standalone executable for macOS and Linux that brings the browser-based 3270 emulator directly to your workstation. Simply launch it and the emulator opens automatically in your default browser. Enter the hostname and TN3270 port of the mainframe of your choice, select a terminal model and codepage, and connect.
+
+There is no need to install, configure, or operate a separate web3270 server. The browser serves as the application's user interface, combining the convenience of a traditional desktop terminal emulator with a modern browser-based interface.
+
+---
+
+## Installation
 
 ### Download
 
-Pre-built binaries are available for all major platforms:
+Pre-built web3270 binaries are available for the following platforms:
 
 | Platform         | Binary Name                          |
 |------------------|--------------------------------------|
@@ -19,7 +44,9 @@ Pre-built binaries are available for all major platforms:
 | Windows (AMD64)  | `web3270-x.x.x.x-windows-amd64.exe` |
 
 
-### Quick Start
+appweb3270 is available separately for macOS and Linux.
+
+### Quick Start — web3270
 
 ```bash
 # Start web3270 on port 8080, pointing at a mainframe host
@@ -30,7 +57,20 @@ Then open your browser to `http://localhost:8080` — no plugins, no Java applet
 
 ---
 
-## ⚙️ Command-Line Options
+### Quick Start — appweb3270
+
+On macOS or Linux, make the downloaded executable executable, if necessary, and launch it:
+
+```bash
+chmod +x appweb3270
+./appweb3270
+```
+
+Your default browser opens automatically with the emulator ready to use. Enter your mainframe hostname and port, select your preferred terminal model and codepage, and connect. No separate web3270 server is required.
+
+---
+
+## web3270 Command-Line Options
 
 ```
 Usage: web3270 [-listen :port] [-host hostname] [-port tn3270port]
@@ -67,7 +107,7 @@ When `-lock` is specified, the host and port fields in the browser are disabled 
 
 ---
 
-## 🔌 Connecting
+## Connecting
 
 | Field        | Description                              | Default  |
 |--------------|------------------------------------------|----------|
@@ -76,7 +116,7 @@ When `-lock` is specified, the host and port fields in the browser are disabled 
 | **Model**    | Terminal model (see below)               | Model 4  |
 | **Codepage** | EBCDIC codepage for character mapping    | CP 1047  |
 
-### 🖵 Terminal Models
+### Terminal Models
 
 | Model  | Dimensions| Use Case               |
 |--------|-----------|------------------------|
@@ -86,7 +126,7 @@ When `-lock` is specified, the host and port fields in the browser are disabled 
 | 5      | 27 × 132  | Wide format            |
 | custom |           | up to 90x250           |
 
-### 🌍 Supported Codepages
+### Supported Codepages
 
 > CP 1047 (default), CP 037 (US), CP 500 (International), CP 273 (German),
 > CP 275 (Brazil), CP 277 (Danish), CP 278 (Swedish), CP 280 (Italian),
@@ -95,7 +135,7 @@ When `-lock` is specified, the host and port fields in the browser are disabled 
 
 ### URL Parameters
 
-You can bookmark or share connections using URL query parameters:
+In server mode, you can bookmark or share connections using URL query parameters:
 
 ```
 http://your-server:8080/web3270?host=mvs.example.com&port=3270&model=4&codepage=1047
@@ -105,9 +145,9 @@ Parameters: `host`, `port`, `model`, `codepage`. These override the command-line
 
 ---
 
-## 🚀 Features
+## Features
 
-### 📂 File Transfer (IND$FILE)
+### File Transfer (IND$FILE)
 
 web3270 supports **bidirectional file transfer** with mainframe hosts using the IND$FILE protocol.
 
@@ -165,7 +205,7 @@ Configurable from 256 to 32,768 bytes (default 4,096). Increase for faster trans
 
 ---
 
-### ⚡ Delta Screen Updates (Performance)
+### Delta Screen Updates (Performance)
 
 web3270 uses an intelligent **delta rendering** system to minimize bandwidth and maximize responsiveness.
 
@@ -176,32 +216,32 @@ web3270 uses an intelligent **delta rendering** system to minimize bandwidth and
 | **Fallback**    | >50% of cells changed                | Full screen             |
 
 **Benefits:**
-- 🟢 **50–90% bandwidth reduction** on typical screens
-- 🟢 **Faster rendering** on slow connections
-- 🟢 Uses `requestAnimationFrame` to coalesce rapid updates
-- 🟢 Non-blocking WebSocket sends (drops stale frames if buffer full)
+- **50–90% bandwidth reduction** on typical screens
+- **Faster rendering** on slow connections
+- Uses `requestAnimationFrame` to coalesce rapid updates
+- Non-blocking WebSocket sends (drops stale frames if buffer full)
 
 ---
 
-### 🎨 Color Themes
+### Color Themes
 
 Seven built-in themes — click to switch instantly, no reload needed.
 
 | Theme            | Style                                  |
 |------------------|----------------------------------------|
-| **3279**         | 🟢 Authentic IBM 3279 colors (default) |
-| **Chalk**        | 🩵 Soft pastel tones                   |
-| **Earthsong**    | 🟤 Natural, warm palette               |
-| **FunForrest**   | 🟠 Warm forest colors                  |
-| **Kolorit**      | 🟣 Vibrant and bold                    |
-| **Ubuntu**       | 🟡 Dark Ubuntu terminal                |
-| **Green Screen** | 🟩 Classic monochrome green            |
+| **3279**         | Authentic IBM 3279 colors (default) |
+| **Chalk**        | Soft pastel tones                   |
+| **Earthsong**    | Natural, warm palette               |
+| **FunForrest**   | Warm forest colors                  |
+| **Kolorit**      | Vibrant and bold                    |
+| **Ubuntu**       | Dark Ubuntu terminal                |
+| **Green Screen** | Classic monochrome green            |
 
 Each theme maps all seven 3270 colors (green, blue, red, pink, turquoise, yellow, white) to a coordinated palette. Reverse video, cursors, and field highlights all adapt automatically.
 
 ---
 
-### 🔤 Fonts
+### Fonts
 
 Eight monospace fonts available:
 
@@ -251,7 +291,7 @@ Use **Reset Defaults** to restore the original key map.
 
 ---
 
-### 💾 Local Storage (Persistent Settings)
+### Local Storage (Persistent Settings)
 
 All preferences are saved automatically in your browser's localStorage and restored on next visit.
 
@@ -270,17 +310,17 @@ All preferences are saved automatically in your browser's localStorage and resto
 
 **Connection history** stores your last 10 host:port combinations with associated model, codepage, and theme — available as a dropdown when typing in the host field.
 
-Storage usage is minimal (~10KB typical). No risk of exceeding browser quota.
+Storage usage is minimal (~10KB typical). 
 
 ---
 
-### 🔄 Auto-Reconnect
+### Auto-Reconnect
 
 When enabled in Settings, web3270 automatically reconnects after a dropped connection using exponential backoff (1s → 2s → 4s → … up to 30s max). The status bar shows reconnection progress.
 
 ---
 
-### 🔒 Security
+### Security (Server Mode)
 
 - **TLS/HTTPS** — Use `-tls-cert` and `-tls-key` to serve over HTTPS with WebSocket Secure (wss://)
 - **Per-IP connection limiting** — Max 5 connections per IP address
@@ -290,7 +330,7 @@ When enabled in Settings, web3270 automatically reconnects after a dropped conne
 
 ---
 
-## 🖱️ Status Bar
+## Status Bar
 
 The bottom status bar provides at-a-glance information:
 
@@ -300,7 +340,7 @@ Connected  Row: 21  Col: 36  OVR  Connected to host (Model 3) 1 min   web3270 v4
 
 | Element         | Description                                    |
 |-----------------|------------------------------------------------|
-| Connection      | 🟢 Connected / 🔴 Disconnected                |
+| Connection      | Connected / Disconnected                |
 | Row / Col       | Current cursor position                        |
 | OVR / INS       | Overwrite or Insert mode                       |
 | Status message  | Connection info, transfer progress, errors     |
@@ -309,7 +349,7 @@ Connected  Row: 21  Col: 36  OVR  Connected to host (Model 3) 1 min   web3270 v4
 
 ---
 
-## 🧩 Field Navigation
+## Field Navigation
 
 | Key              | Action                        |
 |------------------|-------------------------------|
@@ -324,20 +364,23 @@ Connected  Row: 21  Col: 36  OVR  Connected to host (Model 3) 1 min   web3270 v4
 
 ---
 
-## 📋 Copy & Paste
+## Copy & Paste
 
 - **Copy**: Select text with mouse, then `Ctrl+C`
 - **Paste**: `Ctrl+V` — text is inserted respecting field boundaries
 
 ---
-## Some Important Info
+## System Requirements
 
-- Downloads go to browser's download folder (no filesystem access)
+- A modern web browser
+- Network connectivity to a TN3270-enabled mainframe
+- A supported operating system when running either executable locally
+- Downloads are handled through the browser's standard download mechanism
 
 ![Screenshot](web3270.png)
 
 ---
 
-## 📝 License
+## License
 
-web3270 is copyright 2027 by moshix. All rights reserved.
+web3270 and appweb3270 are copyright 2027 by moshix. All rights reserved.
