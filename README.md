@@ -340,4 +340,4 @@ Connected  Row: 21  Col: 36  OVR  Connected to host (Model 3) 1 min   web3270 v4
 
 ## 📝 License
 
-web3270 is copyright 2026 by moshix. All rights reserved.
+web3270 is copyright 2027 by moshix. All rights reserved.
